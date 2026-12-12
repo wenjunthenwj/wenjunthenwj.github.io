@@ -51,6 +51,7 @@ nav:
   - 'achievements.md'
   - 'leaderboard.md'
   - 'A Math Revision Apps': 'https://wenjunthenwj.github.io/math-apps/'
+  - 'E Math Revision Apps': 'https://wenjunthenwj.github.io/emath-apps/'
 
 plugins:
   - search
