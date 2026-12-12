@@ -16,3 +16,5 @@ git push origin main
 
 After an academic year:
 Change leaderboard.md read excel sheet names
+
+2027 setup: docs/data.xlsx holds only the leaderboard tabs from Google Sheet "Star Tracker 2027" (S1 G3, S4 AM EM, S4 G1 Comp), 3 columns each: Nickname | Achievements | Star count. Never put homework data tabs in it, because the repo is public.

@@ -1,19 +1,13 @@
 # Leaderboard
 
-## <b> Sec 3 A Math </b>
+## <b> Sec 1 G3 Math </b>
 
-{{ read_excel('./data.xlsx', engine='openpyxl', sheet_name="S3 AM") }}
+{{ read_excel('./data.xlsx', engine='openpyxl', sheet_name="S1 G3") }}
 
-## <b> Sec 2 G2 Math </b>
+## <b> Sec 4 A Math and E Math </b>
 
-{{ read_excel('./data.xlsx', engine='openpyxl', sheet_name="S2 G2") }}
+{{ read_excel('./data.xlsx', engine='openpyxl', sheet_name="S4 AM EM") }}
 
-## <b> Sec 2 G3 Math </b>
+## <b> Sec 4 G1 Computing </b>
 
-{{ read_excel('./data.xlsx', engine='openpyxl', sheet_name="S2 G3") }}
-
-## <b> Sec 3 G1 Computing </b>
-
-{{ read_excel('./data.xlsx', engine='openpyxl', sheet_name="S3 G1 Comp") }}
-
-
+{{ read_excel('./data.xlsx', engine='openpyxl', sheet_name="S4 G1 Comp") }}
