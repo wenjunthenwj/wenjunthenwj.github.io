@@ -52,6 +52,7 @@ nav:
   - 'leaderboard.md'
   - 'A Math Revision Apps': 'https://wenjunthenwj.github.io/amath-apps/'
   - 'E Math Revision Apps': 'https://wenjunthenwj.github.io/emath-apps/'
+  - 'G1 Computing': 'https://wenjunthenwj.github.io/g1-computing/'
 
 plugins:
   - search
