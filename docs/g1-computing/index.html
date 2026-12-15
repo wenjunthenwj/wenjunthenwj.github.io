@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en-SG">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="g1hub-home" content="1">
+<title>G1 Computing Hub</title>
+<meta name="description" content="G1 Computing apps: theory tester, Excel skills practice and Mark My Sheet, with your homework stars.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@600&display=swap">
+<script src="g1hub.js"></script>
+<style>
+:root {
+  --paper: #f5f7fb; --card: #ffffff; --ink: #1b2440; --muted: #5b6684; --line: #dde3ef;
+  --accent: #1f6f6b; --accent-ink: #ffffff; --accent-soft: #e0f0ee; --mark: #ffc94d; --mark-soft: #fff4d6;
+  --hover: #eef4f3; --none: #e8ecf4;
+  --shadow: 0 1px 2px rgba(24,33,61,.06), 0 6px 18px rgba(24,33,61,.06);
+  --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  --r: 12px; color-scheme: light;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; }
+body { background: var(--paper); color: var(--ink); font-family: var(--body); font-size: 15px; line-height: 1.5; -webkit-text-size-adjust: 100%; }
+button, input { font: inherit; color: inherit; -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 2.5px solid var(--accent); outline-offset: 2px; }
+h1, h2, h3 { font-family: var(--display); margin: 0; text-wrap: balance; }
+a { color: var(--accent); }
+
+.top { position: sticky; top: 0; z-index: 20; background: var(--card); border-bottom: 1px solid var(--line); padding-top: env(safe-area-inset-top, 0px); }
+.top-in { display: flex; align-items: center; gap: 10px 14px; flex-wrap: wrap; padding: 10px 16px; max-width: 1180px; margin: 0 auto; }
+.brand { display: flex; align-items: center; gap: 10px; margin-right: auto; }
+.brand b { font-family: var(--display); font-size: 1.3rem; font-weight: 800; letter-spacing: -.01em; display: block; line-height: 1.1; }
+.brand span { font-size: .78rem; color: var(--muted); }
+.logo { width: 36px; height: 36px; border-radius: 10px; background: var(--accent); color: var(--accent-ink); display: grid; place-items: center; flex: none; font: 600 .9rem/1 var(--mono); }
+.btn { border: 1px solid var(--line); background: var(--card); border-radius: 999px; padding: 7px 14px; font-weight: 700; font-size: .88rem; cursor: pointer; min-height: 36px; display: inline-flex; align-items: center; gap: 6px; text-decoration: none; color: var(--ink); }
+.btn:hover { background: var(--hover); }
+.btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.btn.primary:hover { filter: brightness(1.08); }
+.btn.small { padding: 4px 10px; min-height: 30px; font-size: .82rem; }
+.btn:disabled { opacity: .5; cursor: default; }
+
+main { max-width: 1180px; margin: 0 auto; padding: 18px 16px 60px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); box-shadow: var(--shadow); }
+
+.who { display: flex; align-items: center; gap: 8px; background: var(--paper); border: 1px solid var(--line); border-radius: 999px; padding: 4px; }
+.who .av { width: 30px; height: 30px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); display: grid; place-items: center; font-weight: 800; font-family: var(--display); font-size: .9rem; }
+.who b { display: block; font-size: .88rem; line-height: 1.1; }
+.who small { display: block; font-size: .74rem; color: var(--muted); line-height: 1.1; }
+.signin { padding: 16px 18px; margin-bottom: 16px; display: flex; gap: 14px 24px; align-items: flex-end; flex-wrap: wrap; border-top: 5px solid var(--accent); }
+.si-txt { flex: 1 1 280px; }
+.si-txt h2 { font-size: 1.2rem; }
+.si-txt p { margin: 4px 0 0; color: var(--muted); font-size: .9rem; }
+.si-form { display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: end; flex: 2 1 420px; }
+.si-form label { flex: 1 1 140px; display: flex; flex-direction: column; gap: 3px; font-size: .8rem; font-weight: 700; color: var(--muted); }
+.si-form input { border: 1.5px solid var(--line); border-radius: 10px; padding: 8px 10px; font-size: 1rem; background: var(--card); min-height: 40px; color: var(--ink); }
+.si-form input:focus { border-color: var(--accent); outline: none; }
+.si-form .btn { min-height: 40px; justify-content: center; }
+.greet { font-family: var(--display); font-size: 1.15rem; font-weight: 700; margin: 0 0 12px; }
+
+.sec-h { display: flex; align-items: baseline; gap: 10px; margin: 26px 0 10px; flex-wrap: wrap; }
+.sec-h h2 { font-size: 1.25rem; }
+.sec-h span { color: var(--muted); font-size: .88rem; }
+
+/* app menu */
+.apps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.app { padding: 0; display: flex; flex-direction: column; overflow: hidden; text-decoration: none; color: inherit; transition: transform .15s, box-shadow .15s; }
+.app:hover { transform: translateY(-2px); box-shadow: 0 2px 4px rgba(24,33,61,.08), 0 12px 28px rgba(24,33,61,.1); }
+.app .art { height: 112px; display: grid; place-items: center; border-bottom: 1px solid var(--line); }
+.app .art svg { width: 100%; height: 100%; display: block; }
+.app .body { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+.app h3 { font-size: 1.15rem; }
+.app p { margin: 0; font-size: .9rem; color: var(--muted); }
+.app .tag { font-size: .74rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--accent); }
+.app .go { margin-top: auto; padding-top: 8px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.app .go small { color: var(--muted); font-size: .78rem; }
+
+/* stars */
+.sum { padding: 16px 18px; display: grid; grid-template-columns: auto 1fr; gap: 10px 22px; align-items: center; }
+.big { font-family: var(--display); font-weight: 800; font-size: 2.2rem; line-height: 1; }
+.big small { font-size: 1rem; color: var(--muted); font-weight: 700; }
+.sum p { margin: 0; color: var(--muted); font-size: .9rem; }
+.key { display: flex; gap: 6px 14px; flex-wrap: wrap; font-size: .8rem; color: var(--muted); margin-top: 4px; }
+.stars { display: inline-flex; gap: 1px; font-size: 1.05rem; line-height: 1; vertical-align: -2px; }
+.stars i { font-style: normal; color: #d5dbe8; }
+.stars i.on { color: #f5b301; }
+.chap { margin-top: 14px; padding: 14px 16px; }
+.chap h3 { font-size: 1rem; display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.chap h3 span { color: var(--muted); font-family: var(--body); font-weight: 700; font-size: .84rem; }
+.hw { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 8px; margin-top: 10px; }
+.hw a { display: flex; flex-direction: column; gap: 3px; border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; text-decoration: none; color: inherit; background: var(--paper); }
+.hw a:hover { border-color: var(--accent); background: var(--hover); }
+.hw a.done { background: var(--card); }
+.hw a.full { background: var(--mark-soft); border-color: #f1d98a; }
+.hw b { font: 600 .82rem/1.2 var(--mono); letter-spacing: -.01em; word-break: break-word; }
+.hw small { color: var(--muted); font-size: .74rem; }
+.foot { margin-top: 30px; padding: 16px; font-size: .88rem; color: var(--muted); }
+.foot h2 { font-size: 1rem; color: var(--ink); margin-bottom: 4px; }
+
+@media (max-width: 900px) { .apps { grid-template-columns: 1fr; } .app .art { height: 96px; } }
+@media (max-width: 520px) { .sum { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">&lt;/&gt;</div>
+      <div><b>G1 Computing Hub</b><span>Theory, Excel skills and workbook checking, all in one place</span></div>
+    </div>
+    <div class="who" id="whoChip" hidden><span class="av" id="whoAv" aria-hidden="true"></span><span><b id="whoName"></b><small id="whoCls"></small></span><button class="btn small" id="bWhoEdit" type="button">Change</button></div>
+  </div>
+</header>
+
+<main>
+  <section class="card signin" id="signin" hidden aria-labelledby="siH">
+    <div class="si-txt">
+      <h2 id="siH">Sign in</h2>
+      <p>Type your name and class. No password needed. Use the same name your teacher has for you, so your homework stars land in the right row.</p>
+    </div>
+    <form id="siForm" class="si-form" autocomplete="on">
+      <label>Name<input id="siName" name="name" maxlength="40" required autocomplete="name" placeholder="e.g. Tan Wei Ling"></label>
+      <label>Class<input id="siCls" name="class" maxlength="20" required placeholder="e.g. 4E1"></label>
+      <button class="btn primary" id="siGo" type="submit" disabled>Sign in</button>
+    </form>
+  </section>
+  <p class="greet" id="greet" hidden></p>
+
+  <div class="sec-h"><h2>Apps</h2><span>Pick one to start</span></div>
+  <div class="apps">
+    <a class="card app" href="theory-tester/">
+      <div class="art" style="background:#e8f0fb" aria-hidden="true">
+        <svg viewBox="0 0 300 112" preserveAspectRatio="xMidYMid slice"><rect x="88" y="18" width="124" height="78" rx="10" fill="#fff" stroke="#b9cbe8" stroke-width="2"/><rect x="102" y="32" width="70" height="8" rx="4" fill="#1f5fae"/><circle cx="108" cy="54" r="5" fill="none" stroke="#1f5fae" stroke-width="2"/><rect x="120" y="50" width="62" height="7" rx="3.5" fill="#cfdcf0"/><circle cx="108" cy="70" r="5" fill="#1f5fae"/><rect x="120" y="66" width="74" height="7" rx="3.5" fill="#cfdcf0"/><circle cx="108" cy="86" r="5" fill="none" stroke="#1f5fae" stroke-width="2"/><rect x="120" y="82" width="50" height="7" rx="3.5" fill="#cfdcf0"/><path d="M220 30l14 14-14 14" fill="none" stroke="#1f5fae" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity=".35"/></svg>
+      </div>
+      <div class="body">
+        <span class="tag">Theory</span>
+        <h3>Theory Tester</h3>
+        <p>Practise the theory from every chapter, from computer basics to networking, with instant marking.</p>
+        <div class="go"><small id="vTheory"></small><span class="btn primary small">Open</span></div>
+      </div>
+    </a>
+    <a class="card app" href="excel-practice/">
+      <div class="art" style="background:#e6f4ea" aria-hidden="true">
+        <svg viewBox="0 0 300 112" preserveAspectRatio="xMidYMid slice"><rect x="70" y="16" width="160" height="82" rx="8" fill="#fff" stroke="#b5d9bf" stroke-width="2"/><rect x="70" y="16" width="160" height="16" rx="8" fill="#1e7a45"/><text x="80" y="28" font-family="monospace" font-size="10" fill="#fff">fx =SUM(B2:B6)</text><g stroke="#cfe6d6" stroke-width="1.5"><path d="M70 48h160M70 64h160M70 80h160M110 32v66M150 32v66M190 32v66"/></g><rect x="150" y="64" width="40" height="16" fill="#d4efdc" stroke="#1e7a45" stroke-width="2"/></svg>
+      </div>
+      <div class="body">
+        <span class="tag">Chapters 8 &amp; 9</span>
+        <h3>Excel Skills Practice</h3>
+        <p>Build the formulas and functions step by step in a spreadsheet that checks your work as you go.</p>
+        <div class="go"><small id="vExcel"></small><span class="btn primary small">Open</span></div>
+      </div>
+    </a>
+    <a class="card app" href="mark-my-sheet/">
+      <div class="art" style="background:#fff4d6" aria-hidden="true">
+        <svg viewBox="0 0 300 112" preserveAspectRatio="xMidYMid slice"><rect x="84" y="16" width="104" height="82" rx="8" fill="#fff" stroke="#ecd38a" stroke-width="2"/><g fill="#f0e4bd"><rect x="96" y="30" width="60" height="7" rx="3.5"/><rect x="96" y="46" width="70" height="7" rx="3.5"/><rect x="96" y="62" width="52" height="7" rx="3.5"/><rect x="96" y="78" width="64" height="7" rx="3.5"/></g><path d="M168 32l4 4 8-9M168 48l4 4 8-9M168 64l4 4 8-9" fill="none" stroke="#18794e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><g fill="#f5b301" stroke="#d99800"><path d="M212 30l4.4 9 9.9 1.2-7.3 6.8 1.9 9.8-8.9-4.8-8.9 4.8 1.9-9.8-7.3-6.8 9.9-1.2z"/><path d="M230 60l3.3 6.8 7.4.9-5.5 5.1 1.4 7.3-6.6-3.6-6.6 3.6 1.4-7.3-5.5-5.1 7.4-.9z" opacity=".75"/></g></svg>
+      </div>
+      <div class="body">
+        <span class="tag">Homework · earns stars</span>
+        <h3>Mark My Sheet</h3>
+        <p>Upload your finished workbook file, see what is right and what to fix, then submit it to earn 1 to 3 stars.</p>
+        <div class="go"><small id="vMark"></small><span class="btn primary small">Open</span></div>
+      </div>
+    </a>
+  </div>
+
+  <div class="sec-h"><h2>My homework stars</h2><span>From Mark My Sheet and the Theory Tester, on this device</span></div>
+  <section class="card sum">
+    <div class="big" id="starTotal">0 <small>/ 0 ★</small></div>
+    <div>
+      <p id="starLine">Submit a homework in Mark My Sheet, or finish a chapter set in the Theory Tester, to earn your first star.</p>
+      <div class="key"><span><span class="stars"><i class="on">★</i></span> handed in or set finished</span><span><span class="stars"><i class="on">★</i><i class="on">★</i></span> 50% and above</span><span><span class="stars"><i class="on">★</i><i class="on">★</i><i class="on">★</i></span> 85% and above</span><span>Your best try counts, so fix and submit again any time.</span></div>
+    </div>
+  </section>
+  <div id="chapters"></div>
+
+  <section class="card foot">
+    <h2>About your stars</h2>
+    <p>When you are signed in, each new best is also sent to your teacher's Star Tracker under your name. Your files are checked inside your browser and are never uploaded. The stars shown here are the ones from this device.</p>
+    <p><a href="../">Back to Wen Jun's website</a></p>
+  </section>
+</main>
+
+<script>
+(function () {
+  'use strict';
+  var H = window.G1Hub;
+  var HOMEWORK = [
+    { ch: 'Chapter 8 · Spreadsheets', ids: ['ACTIVITY', 'COLLECTION', 'FLORIST', 'INCOME', 'MUSEUM', 'NAPFA', 'NLB', 'PATIENTS', 'TICKETS', 'WASTE_DISPOSED'] },
+    { ch: 'Chapter 9 · Data', ids: ['APPLICATION', 'BLOODONOR', 'CCA', 'CELLS', 'CLASS', 'CLASSRANK', 'COUNTRIES', 'EQUATION', 'FORMULA', 'GARDENING', 'ISBN', 'LIST', 'MEMBERSHIP', 'PHONEBILL', 'PRICELIST', 'PURCHASE', 'RECORDS', 'SCORE', 'STUDENTINFO', 'STUDENTLIST', 'TESTRESULT', 'WEATHER', 'WORDS', 'WORKSHOP'] },
+    { ch: 'Theory Tester · one per topic tab', theory: true, ids: ['fund', 'ppt', 'scratch', 'word', 'impact', 'excel', 'net'],
+      names: ['Computing Fundamentals', 'PowerPoint', 'Scratch', 'Word Processing', 'Impact of Computing', 'Excel', 'Networking'] }
+  ];
+  var $ = function (s) { return document.querySelector(s); };
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  function starRow(n) { return '<span class="stars" aria-label="' + n + ' of 3 stars">' + [1, 2, 3].map(function (k) { return '<i class="' + (n >= k ? 'on' : '') + '">★</i>'; }).join('') + '</span>'; }
+
+  // ---------- sign in ----------
+  function renderWho() {
+    var p = H.profile();
+    $('#signin').hidden = !!p;
+    $('#whoChip').hidden = !p;
+    $('#greet').hidden = !p;
+    if (p) {
+      $('#whoAv').textContent = p.name.trim().charAt(0).toUpperCase();
+      $('#whoName').textContent = p.name;
+      $('#whoCls').textContent = p.cls;
+      $('#greet').textContent = 'Welcome back, ' + p.name.split(/\s+/)[0] + '.';
+    }
+  }
+  function canGo() { $('#siGo').disabled = !($('#siName').value.trim().length >= 2 && $('#siCls').value.trim().length >= 1); }
+  $('#siName').addEventListener('input', canGo); $('#siCls').addEventListener('input', canGo);
+  $('#siForm').addEventListener('submit', function (e) {
+    e.preventDefault(); if ($('#siGo').disabled) return;
+    H.setProfile($('#siName').value, $('#siCls').value); renderWho();
+  });
+  $('#bWhoEdit').addEventListener('click', function () {
+    var p = H.profile() || { name: '', cls: '' };
+    $('#siName').value = p.name; $('#siCls').value = p.cls || '';
+    H.signOut(); renderWho(); canGo(); $('#siName').focus();
+  });
+
+  // ---------- stars ----------
+  function renderStars() {
+    var d = H.load(), total = 0, max = 0, done = 0, full = 0;
+    $('#chapters').innerHTML = HOMEWORK.map(function (g) {
+      var got = 0;
+      var cells = g.ids.map(function (id, k) {
+        var key = g.theory ? 'THEORY ' + g.names[k].toUpperCase() : id;
+        var b = d.best[key] || null, s = b ? b.stars : 0;
+        got += s; total += s; max += 3; if (b) done++; if (s === 3) full++;
+        var sub = b ? 'Best ' + b.pct + '% · ' + b.n + (b.n === 1 ? ' try' : ' tries') : g.theory ? 'Finish a set of 10' : 'Not handed in';
+        var href = g.theory ? 'theory-tester/#' + id : 'mark-my-sheet/', label = g.theory ? g.names[k] : id;
+        return '<a href="' + href + '" class="' + (s === 3 ? 'full' : b ? 'done' : '') + '"><b>' + esc(label) + '</b>' + starRow(s) + '<small>' + sub + '</small></a>';
+      }).join('');
+      return '<section class="card chap"><h3>' + esc(g.ch) + '<span>' + got + ' / ' + g.ids.length * 3 + ' ★</span></h3><div class="hw">' + cells + '</div></section>';
+    }).join('');
+    $('#starTotal').innerHTML = total + ' <small>/ ' + max + ' ★</small>';
+    if (done) $('#starLine').textContent = 'You have done ' + done + ' of ' + (max / 3) + ' homeworks' + (full ? ', with ' + full + ' at full 3 stars.' : '.');
+    var v = d.visits || {};
+    var vis = function (n) { return n ? 'Opened ' + n + (n === 1 ? ' time' : ' times') : ''; };
+    $('#vTheory').textContent = vis(v['theory-tester']); $('#vExcel').textContent = vis(v['excel-practice']); $('#vMark').textContent = vis(v['mark-my-sheet']);
+  }
+
+  renderWho(); canGo(); renderStars();
+  addEventListener('pageshow', renderStars);
+  addEventListener('storage', function () { renderWho(); renderStars(); });
+})();
+</script>
+</body>
+</html>
