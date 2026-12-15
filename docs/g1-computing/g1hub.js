@@ -3,7 +3,6 @@
    - keeps each Mark My Sheet homework's best stars in this browser (the hub shows them)
    - sends a new best to the teacher's Star Tracker sheet ("S4 G1 Comp data" tab),
      through the same Google Apps Script web app the A Math apps use
-   - adds a "G1 Computing hub" button to every app page
    - the Theory Tester asks for name and class before it can be used */
 (function () {
   'use strict';
@@ -80,18 +79,6 @@
     }
     return { prev: prev, best: Math.max(prev, stars), sent: sent };
   }
-
-  // ---------- "back to hub" button in every app ----------
-  function homeButton() {
-    if (isHub || document.getElementById('g1Home')) return;
-    var st = document.createElement('style');
-    st.textContent = '#g1Home{position:fixed;left:12px;bottom:12px;z-index:2147482999;display:inline-flex;align-items:center;gap:6px;background:#fff;color:#1b2440;border:1.5px solid #dde3ef;border-radius:999px;padding:7px 13px 7px 10px;font:700 13px/1.2 "Atkinson Hyperlegible","Segoe UI",system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 14px rgba(20,30,60,.16)}#g1Home:hover{background:#eef2fb;border-color:#1f6f6b}#g1Home svg{width:16px;height:16px}@media (max-width:600px){#g1Home{padding:8px;left:8px;bottom:8px}#g1Home span{display:none}}@media print{#g1Home{display:none}}';
-    document.head.appendChild(st);
-    var a = document.createElement('a'); a.id = 'g1Home'; a.href = '../'; a.title = 'Back to the G1 Computing hub';
-    a.innerHTML = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9.5 10 3l7 6.5"/><path d="M5 8.5V17h10V8.5"/></svg><span>G1 Computing hub</span>';
-    document.body.appendChild(a);
-  }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', homeButton); else homeButton();
 
   // ---------- name and class gate (Theory Tester) ----------
   var GATED = { 'theory-tester': 'Theory Tester' };
